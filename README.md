@@ -14,7 +14,7 @@ node main.ts
 
 This writes the entry to `/output/entry.txt` (no trailing newline).
 
-The entry is validated against the bounty limits (1–180 characters, one line) before it is written.
+The entry is validated against the bounty limits (1–180 characters, a single line) before it is written.
 
 ---
 

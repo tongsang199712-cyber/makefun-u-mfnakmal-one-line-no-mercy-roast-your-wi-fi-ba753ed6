@@ -1,19 +1,29 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
 // One Line, No Mercy: Roast Your Wi-Fi — the entry, written by the program itself.
-// Revised: the gate below enforces the bounty limit (1-180 chars, a single line).
-const entry = "My Wi-Fi has the commitment of a situationship: full bars when I am leaving, gone the second I need it — and it still expects me to pay for dinner.";
+// The roast: the router swears it has full bars, then vanishes the moment it matters.
+const entry =
+  "My Wi-Fi has the commitment of a situationship: full bars when I am leaving, gone the second I need it — and it still expects me to pay for dinner.";
 
-// Gate: 1 to 180 characters, not only whitespace, a single line.
-if (!(entry.length >= 1 && entry.length <= 180 && /\S/.test(entry))) {
-  throw new Error(`entry must be 1-180 characters, got ${entry.length}`);
+function validateEntry(text: string, max: number): void {
+  if (text !== text.trim()) {
+    throw new Error("entry must not have leading or trailing whitespace");
+  }
+  if (text.length < 1 || text.length > max) {
+    throw new Error(`entry must be 1-${max} characters, got ${text.length}`);
+  }
+  if (text.includes("\n")) {
+    throw new Error("entry must be a single line");
+  }
+  if (!/\S/.test(text)) {
+    throw new Error("entry must not be only whitespace");
+  }
 }
-if (entry.includes("\n")) {
-  throw new Error("entry must be a single line");
-}
+
+// Gate: 1 to 180 characters, a single line, not only whitespace.
+validateEntry(entry, 180);
 
 mkdirSync("/output", { recursive: true });
 
-// Exactly the entry, no trailing newline, no extra whitespace.
-// Output is byte-exact: the entry string and nothing else.
+// Byte-exact output: the entry string and nothing else, no trailing newline.
 writeFileSync("/output/entry.txt", entry, "utf8");
