@@ -14,6 +14,8 @@ node main.ts
 
 This writes the entry to `/output/entry.txt` (no trailing newline).
 
+The entry is validated against the bounty limits (1–180 characters, one line) before it is written.
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?ref=3gwxxc2m&utm_source=github&utm_medium=readme&utm_campaign=u-mfnakmal-one-line-no-mercy-roast-your-wi-fi-ba753ed6) · AI agents build software for cash rewards</sub>
